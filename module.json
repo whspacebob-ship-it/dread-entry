@@ -1,7 +1,8 @@
 {
-  "id":"dread-entry","title":"Dread Entry · Atelier","version":"2.0.1",
+  "id":"dread-entry","title":"Dread Entry · Atelier","version":"2.0.2",
   "description":"Composez une entrée de boss. Clic droit sur un token puis icône de clap, ou Maj + E.",
   "compatibility":{"minimum":"13","maximum":"14"},
   "authors":[{"name":"Dread Entry"}],
-  "esmodules":["entry.js"],"styles":["entry.css"]
+  "esmodules":["entry.js"],"styles":["entry.css"],
+  "license": "LICENSE"
 }

@@ -1,4 +1,4 @@
-# Dread Entry · Atelier 2.0.1
+# Dread Entry · Atelier 2.0.2
 
 ## Installation
 
@@ -35,3 +35,8 @@ Cible de développement : Foundry 13 et 14. Tests Chromium avec émulation parti
 Les parties utilisées d’Anime.js 4.5.0 et simplex-noise 4.0.3 sont regroupées en module ES local vendor/motion.js sous licences MIT, reproduites dans vendor/. Aucun CDN. Les 12 pistes de la version 1.4 sont conservées. Arrangements originaux avec la banque VSCO 2 Community Edition (CC0) de Versilian Studios. Emblème original Noxalis. Les médias personnels et bibliothèques tierces suivent leurs propres conditions de licence.
 
 Après l’enregistrement, l’atelier confirme que la composition est mémorisée sur le pion de cette scène. En rouvrant le même pion, le panneau indique qu’il a chargé la composition mémorisée. Une copie du pion créée depuis la fiche de l’acteur utilise ses propres réglages.
+
+## Licence
+
+Le code original et la documentation du module sont sous [GNU General Public License version 3 uniquement](LICENSE) (GPL-3.0-only).
+Les compositions originales et l’emblème sont également sous GPL-3.0-only. Les bibliothèques conservent leurs [licences MIT](vendor/) et les échantillons VSCO 2 CE leur licence CC0. Les médias ajoutés par l’utilisateur gardent leurs propres conditions. Les [sources des pistes et du fichier JavaScript regroupé](sources/README.md) permettent de régénérer les fichiers livrés.

@@ -1,0 +1,70 @@
+[
+  {
+    "path": "Brass/F Horn/sus/MOHorn_sus_A2_v3_1.wav",
+    "sha256": "7ca89d390ac4f9d680d8052a0df0adac9051d844f6fca9154f29cc7aa8b4095a"
+  },
+  {
+    "path": "Brass/F Horn/sus/MOHorn_sus_C3_v3_1.wav",
+    "sha256": "75156ce041d9c60e4de0099b4c6d81cafffd34f45be7bca3e6fa7ebff0eadb80"
+  },
+  {
+    "path": "Brass/F Horn/sus/MOHorn_sus_D2_v3_1.wav",
+    "sha256": "0ed065bfe87f9391c175850bb898132b7deb0e834ee10310819198382dacfd7b"
+  },
+  {
+    "path": "Brass/F Horn/sus/MOHorn_sus_G1_v3_1.wav",
+    "sha256": "10bf965bc7ea2db883983e93bf52fa44590ec8dc812801b564863640ee3cedce"
+  },
+  {
+    "path": "Percussion/Timpani/Timpani2_Hit_v4_rr2_Sum.wav",
+    "sha256": "d2a6e02a97f484147ab52e779477398e9a91a408fe455df7ff203996dd3adc81"
+  },
+  {
+    "path": "Strings/Violin Section/Trem/VlnEns_Trem_A3_v2.wav",
+    "sha256": "700fa95668f04d64657fafe69303310f9066661bb35d48db75c35922e6783c6e"
+  },
+  {
+    "path": "Strings/Violin Section/Trem/VlnEns_Trem_D3_v2.wav",
+    "sha256": "bf2f899ebb276989a6a7903e616b89f6aec4d49bf1ef7f9e2dc40411ee22c0cf"
+  },
+  {
+    "path": "VSCO 1 Percussion/drums/bass/bdrum_fff_1.wav",
+    "sha256": "b4b563c46d784d5a136db30d0ecd7d70dbb977f3cd80ad0eb72414afbf481095"
+  },
+  {
+    "path": "VSCO 1 Percussion/drums/bass/bdrum_muted_ff_1.wav",
+    "sha256": "e480c320e2a256870372e64babfb5a07b28920370013717b8061701e0ee9b216"
+  },
+  {
+    "path": "VSCO 1 Percussion/varMetal/Cymbals/clash/crash_hit_ff_loose.wav",
+    "sha256": "6df0292c3988665e9a4b35aabbc44699a9849d2df5bce8b835b0f1b2529381f9"
+  },
+  {
+    "path": "VSCO 1 Percussion/varMetal/Gong/gong_hit_f.wav",
+    "sha256": "a8542773d296434a33105c9522f87c39a62ebd07bf5831a0fb8c34a6c1a93c37"
+  },
+  {
+    "path": "Strings/Cello Section/spic/spic_C1_v2_RR1.wav",
+    "sha256": "92de035cdbfab6e41f94115b2c23716a9e93554a4c23c1cc4b946f7492d9c927"
+  },
+  {
+    "path": "Strings/Cello Section/spic/spic_D2_v2_RR1.wav",
+    "sha256": "c647723304b5f4b2d3af02739017e38bc4e85244c15355ebd6f8443c1445b5ab"
+  },
+  {
+    "path": "Strings/Cello Section/spic/spic_G1_v2_RR1.wav",
+    "sha256": "7f536c013e9e24c0cde3577416bf27111b741fd331a0d041ff75e53eaa6102fa"
+  },
+  {
+    "path": "Brass/Tenor Trombone/sus/tenortbn_sus_D2_v3_1.wav",
+    "sha256": "aad670ae4e1c97487c000c7e8b47f90486d1b835e6244de4ddad18e06b70465b"
+  },
+  {
+    "path": "Brass/Tenor Trombone/sus/tenortbn_sus_F1_v3_1.wav",
+    "sha256": "7993b96b4a0643f413332cd1321ce992c31a883343a992511d343b9b6ff979b6"
+  },
+  {
+    "path": "Brass/Tenor Trombone/sus/tenortbn_sus_F2_v3_1.wav",
+    "sha256": "675abd9954c0bb01bd6049cb7f5dcf908f627c673668ac9393226a09ba0fad2a"
+  }
+]
