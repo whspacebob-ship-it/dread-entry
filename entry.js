@@ -1,5 +1,5 @@
 import {studio} from "./editor.js";
-import {id,render,presets} from "./studio.js";
+import {id,render,presets,normalize} from "./studio.js";
 let player,screen;
 function stop(){
  player?.destroy();screen?.remove();player=screen=null;
@@ -22,10 +22,26 @@ function openPanel(source){
  const selected=canvas.tokens.controlled;
  const t=source??(selected.length===1?selected[0].document:null);
  if(!t)return ui.notifications.warn("Sélectionne un token pour son entrée.");
- const check=()=>{if(!game.user.isGM||t.parent!==canvas.scene||!canvas.scene.tokens.has(t.id))throw Error("Token indisponible dans cette scène.")};
- const saved=t.getFlag(id,"preset");
- const initial=saved??{...presets["Le Veilleur"],name:t.name,title:"",art:t.actor?.img||t.texture.src,custom:true};
- studio({initial,save:p=>{check();return t.setFlag(id,"preset",p)},send:p=>{check();return broadcast(p)},stop:()=>broadcast({end:true})});
+ const sceneId=canvas.scene.id;
+ const tokenId=t.id;
+ const currentToken=()=>{
+  const token=canvas.scene?.id===sceneId&&canvas.scene.tokens.get(tokenId);
+  if(!game.user.isGM||!token)throw Error("Token indisponible dans cette scène.");
+  return token;
+ };
+ const token=canvas.scene.tokens.get(tokenId);
+ if(t.parent?.id!==sceneId||!token)return ui.notifications.warn("Token indisponible dans cette scène.");
+ const saved=token.getFlag(id,"preset");
+ const initial=saved??{...presets["Le Veilleur"],name:token.name,title:"",art:token.actor?.img||token.texture?.src,custom:true};
+ async function save(preset){
+  const snapshot=normalize(preset);
+  await currentToken().setFlag(id,"preset",snapshot);
+  const stored=currentToken().getFlag(id,"preset");
+  if(!stored||Object.entries(snapshot).some(([key,value])=>stored[key]!==value)){
+   throw Error("La composition n’a pas pu être confirmée sur ce token.");
+  }
+ }
+ studio({initial,saved:!!saved,save,send:p=>{currentToken();return broadcast(p)},stop:()=>broadcast({end:true})});
 }
 Hooks.once("init",()=>{
  game.settings.register(id,"cue",{scope:"world",config:false,type:Object,default:{},onChange:receive});

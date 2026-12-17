@@ -13,7 +13,7 @@ function saveStyle(p){
  link.download="dread-entry-"+p.mode+"-"+p.fx+".json";
  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
 }
-export function studio({initial,save,send,stop,demo=false}){
+export function studio({initial,save,send,stop,saved=false,demo=false}){
  if(document.querySelector("dialog.de-panel"))return;
  const d=document.createElement("dialog");d.className="de-panel";
  d.setAttribute("aria-label","Dread Entry · Atelier");
@@ -63,13 +63,19 @@ export function studio({initial,save,send,stop,demo=false}){
  <small>Un chemin renseigné remplace la piste choisie sauf en mode Silence. Chaque joueur garde le contrôle de son volume. Les compositions orchestrales durent au moins 10 secondes.</small>
  </div>
  </div></div>
- <footer>${demo?'<small>Les styles exportés peuvent être importés dans Foundry.</small>':'<label class="de-check"><input type="checkbox" name="save" checked>Mémoriser sur ce token</label>'}
+ <footer>${demo?'<small>Les styles exportés peuvent être importés dans Foundry.</small>':'<label class="de-check"><input type="checkbox" name="save" checked>Mémoriser sur ce token lors de la diffusion</label><small data-save-status role="status"></small>'}
  <div class="de-right">${demo?"":'<button type="button" data-stop>Arrêter la scène</button><button type="button" data-save>Enregistrer seul</button>'}
  <button type="submit" class="de-primary">${demo?"Voir en plein écran":"Diffuser à la scène"}</button></div></footer>
  </form>`;
  const f=d.firstElementChild,el=k=>f.elements.namedItem(k),get=k=>d.querySelector(k);
  const pos=get("[data-pos]"),play=get("[data-play]"),status=get(".de-notice");
- let view,delay,poster=true;
+ const saveStatus=get("[data-save-status]");
+ if(saved&&saveStatus)saveStatus.textContent="Composition mémorisée chargée.";
+ let view,delay,poster=true,saving=false;
+ async function remember(preset){
+  await save(preset);
+  saveStatus.textContent="Entrée enregistrée sur ce token.";
+ }
  const notice=s=>status.textContent=s;
  const read=()=>normalize(Object.fromEntries(new FormData(f)));
  function fill(p){
@@ -104,6 +110,7 @@ export function studio({initial,save,send,stop,demo=false}){
  function move(ms){poster=false;if(view.playing)toggle();view.seek(ms)}
  function change(e){
   if(!e.target.name||e.target.name==="save")return;
+  if(saveStatus)saveStatus.textContent="";
   if(e.target.type==="number"&&e.type==="input")return;
   if(["fire","accent"].includes(e.target.name))el("custom").checked=true;
   if(e.target.name==="sound"&&!el("audio").value){
@@ -174,19 +181,21 @@ export function studio({initial,save,send,stop,demo=false}){
  }
  if(!demo){
   get("[data-save]").onclick=async e=>{
-   if(!f.reportValidity())return;
-   const b=e.currentTarget;b.disabled=true;
-   try{await save(read());notice("Entrée enregistrée sur ce token.")}catch(err){notice(err.message)}finally{b.disabled=false}
+   if(saving||!f.reportValidity())return;
+   const b=e.currentTarget;b.disabled=true;saving=true;
+   try{await remember(read())}
+   catch(err){saveStatus.textContent=err.message}
+   finally{b.disabled=false;saving=false}
   };
   get("[data-stop]").onclick=()=>stop().catch(err=>notice(err.message));
  }
  f.onsubmit=async e=>{
-  e.preventDefault();if(!f.reportValidity())return;
-  const b=get("[type=submit]");b.disabled=true;view.pause();
+  e.preventDefault();if(saving||!f.reportValidity())return;
+  const b=get("[type=submit]");b.disabled=true;saving=true;view.pause();
   try{
-   const p=read();if(el("save")?.checked)await save(p);
+   const p=read();if(el("save")?.checked)await remember(p);
    await send(p);if(!demo)d.close();else play.textContent="▷ Lire";
-  }catch(err){notice(err.message)}finally{b.disabled=false}
+  }catch(err){if(saveStatus)saveStatus.textContent=err.message;else notice(err.message)}finally{b.disabled=false;saving=false}
  };
  d.addEventListener("keydown",e=>{
   e.stopPropagation();

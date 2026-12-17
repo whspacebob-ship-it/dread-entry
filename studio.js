@@ -147,7 +147,7 @@ export function render(host,source,{silent=false,finish=()=>{},onFrame=()=>{},no
  stage.innerHTML='<div class="de-halo"></div><div class="de-art"></div><div class="de-caption"><small></small><strong></strong><em></em></div>';
  effects(stage,p.mode);
  if(p.custom){stage.style.setProperty("--gold",p.accent);stage.style.setProperty("--fire",p.fire)}
- stage.querySelector("small").textContent=p.kind==="boss"?"◆   Rencontre de boss   ◆":"◆   Apparition   ◆";
+ stage.querySelector("small").textContent=p.kind==="boss"?"":"◆   Apparition   ◆";
  const name=stage.querySelector("strong");name.textContent=p.name;
  if(p.name.length>24)name.style.fontSize=(p.name.length>38?4.25:5.5)+"cqmin";
  stage.querySelector("em").textContent=p.title;
